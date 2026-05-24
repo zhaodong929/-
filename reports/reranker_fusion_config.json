@@ -1,0 +1,10 @@
+{
+  "beta": 0.0,
+  "semantic_weight": 0.7,
+  "kg_weight": 0.1,
+  "base_score_name": "lightgcn_semantic_kg",
+  "validation_ndcg10": 0.23086679878164273,
+  "validation_recall10": 0.37995824634655534,
+  "validation_mrr10": 0.18493281306955628,
+  "validation_objective": 0.6293183264351536
+}

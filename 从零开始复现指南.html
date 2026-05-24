@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从零开始复现指南</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: "Microsoft YaHei", "SimSun", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+  color: #1f2933;
+  line-height: 1.72;
+  font-size: 14px;
+  margin: 0 auto;
+  padding: 24px 34px;
+  max-width: 980px;
+  background: white;
+}
+h1, h2, h3, h4 { color: #111827; line-height: 1.35; page-break-after: avoid; }
+h1 { text-align: center; font-size: 26px; margin: 10px 0 28px; border-bottom: 2px solid #111827; padding-bottom: 14px; }
+h2 { font-size: 21px; margin-top: 30px; border-bottom: 1px solid #d1d5db; padding-bottom: 6px; }
+h3 { font-size: 17px; margin-top: 22px; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0 8px 24px; padding-left: 10px; }
+li { margin: 4px 0; }
+a { color: #1d4ed8; text-decoration: none; }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 12.5px;
+}
+pre {
+  background: #f8fafc;
+  border: 1px solid #d8dee9;
+  border-radius: 6px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  page-break-inside: avoid;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; border: 0; padding: 0; font-size: 12px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 18px;
+  page-break-inside: avoid;
+  font-size: 13px;
+}
+th, td { border: 1px solid #d1d5db; padding: 7px 9px; vertical-align: top; }
+th { background: #f3f4f6; font-weight: 700; }
+blockquote {
+  border-left: 4px solid #9ca3af;
+  margin: 12px 0;
+  padding: 6px 14px;
+  color: #4b5563;
+  background: #f9fafb;
+}
+hr { border: 0; border-top: 1px solid #d1d5db; margin: 24px 0; }
+@media print {
+  body { max-width: none; padding: 0; font-size: 12.5px; }
+  h1 { font-size: 23px; }
+  h2 { font-size: 18px; }
+  h3 { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<h1 id="llm-skgrec-0-1">LLM-SKGRec 从 0 到 1 上手与实验复现指南</h1>
+<p>本文档面向第一次接手本项目的同学，目标是从空环境开始，完成环境配置、MOOCCube 数据准备、API Key 配置、主实验复现、教师蒸馏实验、消融实验、冷启动实验、可视化报告生成、论文 DOCX 生成和 Streamlit 系统演示。</p>
+<p>项目名称：</p>
+<blockquote>
+<p>LLM-SKGRec：面向课程推荐的语义知识图谱增强推荐模型</p>
+</blockquote>
+<p>核心流程：</p>
+<pre><code class="language-text">MOOCCube 数据处理
+  -&gt; 基线推荐模型
+  -&gt; text-embedding-v4 课程/学生语义向量
+  -&gt; FAISS/NearestNeighbors 语义召回
+  -&gt; 课程知识图谱与 LightGCN 图召回
+  -&gt; 语义-结构对比学习
+  -&gt; qwen3.6-plus 离线教师打分
+  -&gt; MLP reranker / 最终融合排序
+  -&gt; 推荐解释与 Streamlit 展示
+  -&gt; 实验报告与论文图表
+</code></pre>
+<h2 id="1">1. 环境要求</h2>
+<p>推荐环境：</p>
+<ul>
+<li>Windows 10/11 或 Linux/macOS；</li>
+<li>Python 3.10 或 3.11；</li>
+<li>CPU 可运行，GPU 不是必需；</li>
+<li>建议内存 16GB 以上；</li>
+<li>需要能够访问阿里云百炼 / DashScope API；</li>
+<li>建议使用 conda 管理环境。</li>
+</ul>
+<p>如果你已经有 <code>ml</code> conda 环境，并且安装过 <code>torch</code>、<code>scikit-learn</code>、<code>streamlit</code>，可以直接跳到第 2 节检查依赖。</p>
+<h2 id="2-python">2. 创建 Python 环境</h2>
+<h3 id="21-conda">2.1 新建 conda 环境</h3>
+<pre><code class="language-powershell">conda create -n llm-skgrec python=3.10 -y
+conda activate llm-skgrec
+</code></pre>
+<p>如果你使用现有 <code>ml</code> 环境：</p>
+<pre><code class="language-powershell">conda activate ml
+</code></pre>
+<h3 id="22">2.2 安装项目依赖</h3>
+<p>在项目根目录执行：</p>
+<pre><code class="language-powershell">cd &quot;D:\帝国理工\毕设\LLM算法推荐项目&quot;
+pip install -r requirements.txt
+</code></pre>
+<p>如果你在 Linux/macOS：</p>
+<pre><code class="language-bash">cd /path/to/LLM算法推荐项目
+pip install -r requirements.txt
+</code></pre>
+<h3 id="23">2.3 可选依赖</h3>
+<p>项目默认使用阿里云百炼 <code>text-embedding-v4</code> 做语义向量，因此不强制安装本地 embedding 模型。</p>
+<p>如果希望无 API 时也能有更强的本地 fallback，可以安装：</p>
+<pre><code class="language-powershell">pip install sentence-transformers
+</code></pre>
+<p>如果希望 FAISS 加速向量检索，可以尝试：</p>
+<pre><code class="language-powershell">pip install faiss-cpu
+</code></pre>
+<p>如果 <code>faiss-cpu</code> 安装失败，项目会自动 fallback 到 <code>sklearn.neighbors.NearestNeighbors</code>。</p>
+<h3 id="24">2.4 检查依赖</h3>
+<pre><code class="language-powershell">python -c &quot;import torch, sklearn, streamlit, pandas, numpy, matplotlib, docx; print('env ok')&quot;
+</code></pre>
+<h2 id="3-api-key">3. 配置 API Key</h2>
+<p>本项目的大模型与 embedding 后端使用阿里云百炼 / DashScope。</p>
+<p>必须配置：</p>
+<ul>
+<li><code>DASHSCOPE_API_KEY</code></li>
+</ul>
+<p>可选兼容变量：</p>
+<ul>
+<li><code>ALIYUN_API_KEY</code></li>
+<li><code>ALIYUN_DASHSCOPE_API_KEY</code></li>
+</ul>
+<h3 id="31-powershell">3.1 PowerShell 临时配置</h3>
+<p>当前终端有效：</p>
+<pre><code class="language-powershell">$env:DASHSCOPE_API_KEY=&quot;你的DashScope API Key&quot;
+</code></pre>
+<h3 id="32-powershell">3.2 PowerShell 持久配置</h3>
+<p>写入用户环境变量，重新打开终端后生效：</p>
+<pre><code class="language-powershell">setx DASHSCOPE_API_KEY &quot;你的DashScope API Key&quot;
+</code></pre>
+<h3 id="33">3.3 模型路由配置</h3>
+<p>默认模型：</p>
+<pre><code class="language-text">embedding model: text-embedding-v4
+cheap model: qwen3.6-flash
+strong model: qwen3.6-plus-2026-04-02
+</code></pre>
+<p>如需覆盖：</p>
+<pre><code class="language-powershell">$env:DASHSCOPE_CHEAP_MODEL=&quot;qwen3.6-flash&quot;
+$env:DASHSCOPE_STRONG_MODEL=&quot;qwen3.6-plus-2026-04-02&quot;
+</code></pre>
+<p>注意：</p>
+<ul>
+<li>不要把 API Key 写入代码；</li>
+<li>API 调用会缓存到 <code>data/interim/llm_cache.jsonl</code> 和 <code>data/interim/embedding_cache.jsonl</code>；</li>
+<li>默认 <code>--clean</code> 不删除 API cache；</li>
+<li>只有显式使用 <code>--clean-cache</code> 才会删除 API cache。</li>
+</ul>
+<h2 id="4-mooccube">4. 准备 MOOCCube 数据</h2>
+<p>推荐目录：</p>
+<pre><code class="language-text">data/raw/MOOCCube/
+</code></pre>
+<p>项目也会自动搜索：</p>
+<pre><code class="language-text">data/MOOCCube/
+data/raw/
+datasets/MOOCCube/
+MOOCCube/
+mooccube/
+</code></pre>
+<p>检查数据是否可发现：</p>
+<pre><code class="language-powershell">python scripts/inspect_mooccube.py
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">reports/data_inspection_report.md
+</code></pre>
+<h2 id="5-api">5. 快速 API 链路验证</h2>
+<p>第一次运行建议先做小样本 API smoke test，验证：</p>
+<ul>
+<li><code>text-embedding-v4</code> 可调用；</li>
+<li><code>qwen3.6-flash</code> 可调用；</li>
+<li><code>qwen3.6-plus-2026-04-02</code> 可调用；</li>
+<li>cache 与 run_manifest 正常写入。</li>
+</ul>
+<pre><code class="language-powershell">python scripts/run_pipeline.py --mode api_quick --clean --budget-calls 50 --preserve-cache
+</code></pre>
+<p>检查：</p>
+<pre><code class="language-powershell">type artifacts\run_manifest.json
+type reports\api_usage_summary.md
+</code></pre>
+<p><code>run_manifest.json</code> 中应包含：</p>
+<pre><code class="language-json">{
+  &quot;embedding_backend&quot;: &quot;aliyun_dashscope:text-embedding-v4&quot;,
+  &quot;embedding_model&quot;: &quot;text-embedding-v4&quot;,
+  &quot;cheap_model&quot;: &quot;qwen3.6-flash&quot;,
+  &quot;strong_model&quot;: &quot;qwen3.6-plus-2026-04-02&quot;,
+  &quot;llm_api_enabled&quot;: true
+}
+</code></pre>
+<h2 id="6-mooccube-10k">6. 推荐的正式论文实验规模：MOOCCube-10K</h2>
+<p>由于原始用户规模较大，本文正式主实验采用：</p>
+<pre><code class="language-text">MOOCCube-10K 分层抽样实验集
+</code></pre>
+<p>含义：</p>
+<ul>
+<li>保留全量课程；</li>
+<li>保留课程文本、课程 embedding 和课程侧知识图谱；</li>
+<li>按 user_id 分层抽样 10000 名学习者；</li>
+<li>保留抽中用户完整交互序列；</li>
+<li>重新划分 train/valid/test；</li>
+<li>所有模型使用同一划分公平比较。</li>
+</ul>
+<p>默认统计应接近：</p>
+<pre><code class="language-text">sampled_users=10000
+sampled_interactions=34412
+train/valid/test=19622/4790/10000
+retained_courses=706
+</code></pre>
+<h2 id="7-mooccube-10k">7. 从零复现 MOOCCube-10K 主实验</h2>
+<h3 id="71-embedding">7.1 构建数据、embedding、基线模型和基础推荐产物</h3>
+<p>如果你是第一次完整复现，执行：</p>
+<pre><code class="language-powershell">python scripts/run_pipeline.py --mode paper_subset --sample-max-users 10000 --sample-strategy stratified_user --sample-seed 2026 --clean --preserve-cache --budget-embedding-calls 1000 --skip-llm-assets
+</code></pre>
+<p>说明：</p>
+<ul>
+<li><code>--clean</code> 清理可再生产物；</li>
+<li><code>--preserve-cache</code> 保留 API cache；</li>
+<li><code>--skip-llm-assets</code> 不额外跑全量课程标签/学生画像生成，避免不必要 API 成本；</li>
+<li><code>--budget-embedding-calls 1000</code> 控制 embedding API 预算；</li>
+<li>该命令会生成或更新：</li>
+</ul>
+<pre><code class="language-text">data/processed/*.csv
+artifacts/*
+reports/baseline_results.csv
+reports/llm_skgrec_results.csv
+reports/sampling_report.md
+artifacts/run_manifest.json
+</code></pre>
+<h3 id="72">7.2 检查实验一致性</h3>
+<pre><code class="language-powershell">python scripts/check_experiment_integrity.py --mode paper_subset --sample-max-users 10000 --sample-strategy stratified_user --sample-seed 2026
+</code></pre>
+<p>查看：</p>
+<pre><code class="language-text">reports/experiment_integrity_check.md
+</code></pre>
+<p>如果 <code>baseline_reusable=True</code>，后续只改 LLM-SKGRec/reranker 时可以复用基线模型结果。</p>
+<h2 id="8-llm-teacher-scoring">8. 离线 LLM Teacher Scoring 子集</h2>
+<p>不要对 10000 用户全量调用 qwen3.6-plus。推荐只对 reranker 实际训练候选的用户子集调用强模型：</p>
+<pre><code class="language-powershell">python scripts/build_teacher_scores.py --mode paper_subset --teacher-scope reranker_train_overlap --max-users 300 --top-n 10 --batch-candidates 10 --model-role strong --resume --budget-calls 300
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">data/interim/teacher_scores.jsonl
+reports/api_usage_summary.md
+</code></pre>
+<p>要求：</p>
+<ul>
+<li>一个用户 + Top-10 candidates = 一次远程 LLM 调用；</li>
+<li>支持 resume；</li>
+<li>超出 budget 后保留已有结果；</li>
+<li>未覆盖样本由 heuristic teacher 补齐。</li>
+</ul>
+<h2 id="9-reranker">9. 训练最终 reranker 与融合排序</h2>
+<pre><code class="language-powershell">python scripts/train_reranker.py --mode paper_subset --teacher-policy hybrid --reranker-fusion validate --base-score lightgcn_semantic_kg --pairwise-lambda 0.2
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">artifacts/reranker.pt
+reports/reranker_training_log.csv
+reports/reranker_fusion_report.md
+</code></pre>
+<p>当前论文结果对应的关键配置：</p>
+<pre><code class="language-text">best_beta=0.0
+semantic_weight=0.7
+graph_weight=0.3
+kg_weight=0.1
+pairwise_lambda=0.2
+lambda_kd=0.25
+</code></pre>
+<h2 id="10-llm-skgrec">10. 复用基线模型，只重评 LLM-SKGRec</h2>
+<p>如果只修改 teacher/reranker/fusion，不要重跑基线模型：</p>
+<pre><code class="language-powershell">python scripts/evaluate_all.py --mode paper_subset --reuse-baselines --only-methods llm_skgrec,safe_fusion_llm_skgrec --reranker-fusion validate --base-score lightgcn_semantic_kg
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">reports/llm_skgrec_results.csv
+reports/baseline_results.csv
+</code></pre>
+<p>注意：</p>
+<ul>
+<li>只有数据指纹和 train/valid/test 数量一致时才允许复用；</li>
+<li>如果划分变化，必须重跑基线模型。</li>
+</ul>
+<h2 id="11">11. 消融实验与冷启动实验</h2>
+<h3 id="111">11.1 消融实验</h3>
+<pre><code class="language-powershell">python scripts/run_ablation.py --mode paper_subset
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">reports/ablation_results.csv
+reports/ablation_config.json
+reports/ablation_analysis.md
+</code></pre>
+<h3 id="112">11.2 冷启动实验</h3>
+<pre><code class="language-powershell">python scripts/run_cold_start.py --mode paper_subset
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">reports/cold_start_results.csv
+reports/cold_start_analysis.md
+</code></pre>
+<p>说明：</p>
+<ul>
+<li>当前数据缺少真实兴趣文本和职业目标字段；</li>
+<li>simulated zero-history 结果不作为论文主要正向结论；</li>
+<li>该实验主要作为局限性分析。</li>
+</ul>
+<h2 id="12-api">12. API 使用统计、可视化和最终报告</h2>
+<h3 id="121-api">12.1 汇总 API 使用</h3>
+<pre><code class="language-powershell">python scripts/generate_api_usage_summary.py --mode paper_subset
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">reports/api_usage_summary.md
+reports/tables/table_api_usage.md
+reports/figures/fig_api_calls_by_model.png
+</code></pre>
+<h3 id="122">12.2 生成论文图表</h3>
+<pre><code class="language-powershell">python scripts/generate_visual_reports.py --mode paper_subset
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">reports/figures/*.png
+reports/tables/*.md
+reports/tables/*.csv
+</code></pre>
+<h3 id="123">12.3 生成推荐案例</h3>
+<pre><code class="language-powershell">python scripts/generate_case_studies.py --mode paper_subset --num-cases 5
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">reports/cases/case_user_*.json
+reports/cases/case_user_*.md
+</code></pre>
+<h3 id="124-markdown">12.4 生成最终 Markdown 实验报告</h3>
+<pre><code class="language-powershell">python scripts/generate_final_report.py --mode paper_subset
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">reports/final_full_report.md
+reports/experiment_dashboard.html
+</code></pre>
+<h2 id="13-docx">13. 生成论文 DOCX</h2>
+<p>如果你需要重新生成论文 DOCX，推荐按以下顺序：</p>
+<pre><code class="language-powershell">python scripts/update_thesis_docx.py
+python scripts/polish_thesis_docx.py
+python scripts/finalize_thesis_docx.py
+python scripts/apply_initial_template.py
+</code></pre>
+<p>输出：</p>
+<pre><code class="language-text">LLM-SKGRec_毕业论文_实验结果补全版.docx
+LLM-SKGRec_毕业论文_实验结果精简美化版.docx
+LLM-SKGRec_毕业论文_终稿候选版.docx
+物联NZ212_215409_代晟言_LLM-SKGRec_终稿套版.docx
+</code></pre>
+<p>说明：</p>
+<ul>
+<li><code>update_thesis_docx.py</code>：把实验结果写入论文；</li>
+<li><code>polish_thesis_docx.py</code>：精简图表、清理术语；</li>
+<li><code>finalize_thesis_docx.py</code>：提交前术语与编号清理；</li>
+<li><code>apply_initial_template.py</code>：套入初稿模板格式。</li>
+</ul>
+<h2 id="14-streamlit">14. 启动 Streamlit 演示系统</h2>
+<p>如果使用 <code>llm-skgrec</code> 环境：</p>
+<pre><code class="language-powershell">conda activate llm-skgrec
+python -m streamlit run src/app/streamlit_app.py --server.port 8501
+</code></pre>
+<p>如果使用现有 <code>ml</code> 环境：</p>
+<pre><code class="language-powershell">conda activate ml
+python -m streamlit run src/app/streamlit_app.py --server.port 8501
+</code></pre>
+<p>浏览器打开：</p>
+<pre><code class="language-text">http://127.0.0.1:8501
+</code></pre>
+<p>如果端口被占用：</p>
+<pre><code class="language-powershell">python -m streamlit run src/app/streamlit_app.py --server.port 8502
+</code></pre>
+<h2 id="15-fastapi">15. 启动 FastAPI，可选</h2>
+<pre><code class="language-powershell">python -m uvicorn src.app.api:app --reload --host 127.0.0.1 --port 8000
+</code></pre>
+<p>访问：</p>
+<pre><code class="language-text">http://127.0.0.1:8000/health
+</code></pre>
+<h2 id="16">16. 测试与编译检查</h2>
+<p>每次修改代码后建议运行：</p>
+<pre><code class="language-powershell">python -m unittest discover -s tests -v
+python -m compileall src scripts tests
+</code></pre>
+<h2 id="17">17. 常见问题</h2>
+<h3 id="171-streamlit-use_container_width">17.1 Streamlit 提示 use_container_width 即将移除</h3>
+<p>这是 Streamlit 新版弃用警告，不影响运行。</p>
+<p>提示含义：</p>
+<pre><code class="language-text">use_container_width=True 将来要换成 width=&quot;stretch&quot;
+</code></pre>
+<p>当前可以忽略。</p>
+<h3 id="172-api-key">17.2 没有 API Key 能不能跑</h3>
+<p>可以跑 quick smoke test，但正式论文实验不建议无 API 运行。</p>
+<p>无 API 时：</p>
+<ul>
+<li>学生画像使用规则模板；</li>
+<li>课程标签使用关键词/规则；</li>
+<li>teacher score 使用 heuristic teacher；</li>
+<li>embedding fallback 到 sentence-transformers、TF-IDF 或 hashing。</li>
+</ul>
+<p>正式论文复现应使用：</p>
+<pre><code class="language-text">text-embedding-v4
+qwen3.6-flash
+qwen3.6-plus-2026-04-02
+</code></pre>
+<h3 id="173-full">17.3 full 模式能不能直接跑</h3>
+<p>不建议盲跑 <code>full</code>。</p>
+<p>推荐使用 MOOCCube-10K：</p>
+<pre><code class="language-powershell">python scripts/run_pipeline.py --mode paper_subset --sample-max-users 10000 --sample-strategy stratified_user --sample-seed 2026 --clean --preserve-cache --budget-embedding-calls 1000 --skip-llm-assets
+</code></pre>
+<p>如果一定要跑组合 full，必须显式设置预算：</p>
+<pre><code class="language-powershell">python scripts/run_pipeline.py --mode full --preserve-cache --budget-calls 500 --budget-teacher-calls 300 --budget-minutes 240
+</code></pre>
+<h3 id="174-api">17.4 如何避免重复花费 API</h3>
+<p>使用：</p>
+<pre><code class="language-text">--resume
+--preserve-cache
+</code></pre>
+<p>不要随便使用：</p>
+<pre><code class="language-text">--clean-cache
+</code></pre>
+<h3 id="175-10000">17.5 如何确认当前结果是不是 10000 用户实验</h3>
+<p>查看：</p>
+<pre><code class="language-powershell">type reports\sampling_report.md
+type artifacts\run_manifest.json
+type reports\experiment_integrity_check.md
+</code></pre>
+<p>应看到：</p>
+<pre><code class="language-text">sampled_users=10000
+sample_strategy=stratified_user
+sample_seed=2026
+train/valid/test=19622/4790/10000
+retained_courses=706
+</code></pre>
+<h2 id="18">18. 一键推荐复现顺序</h2>
+<p>从已有 MOOCCube 数据和已配置 API Key 开始，推荐按顺序运行：</p>
+<pre><code class="language-powershell">python scripts/inspect_mooccube.py
+
+python scripts/run_pipeline.py --mode api_quick --clean --budget-calls 50 --preserve-cache
+
+python scripts/run_pipeline.py --mode paper_subset --sample-max-users 10000 --sample-strategy stratified_user --sample-seed 2026 --clean --preserve-cache --budget-embedding-calls 1000 --skip-llm-assets
+
+python scripts/check_experiment_integrity.py --mode paper_subset --sample-max-users 10000 --sample-strategy stratified_user --sample-seed 2026
+
+python scripts/build_teacher_scores.py --mode paper_subset --teacher-scope reranker_train_overlap --max-users 300 --top-n 10 --batch-candidates 10 --model-role strong --resume --budget-calls 300
+
+python scripts/train_reranker.py --mode paper_subset --teacher-policy hybrid --reranker-fusion validate --base-score lightgcn_semantic_kg --pairwise-lambda 0.2
+
+python scripts/evaluate_all.py --mode paper_subset --reuse-baselines --only-methods llm_skgrec,safe_fusion_llm_skgrec --reranker-fusion validate --base-score lightgcn_semantic_kg
+
+python scripts/run_ablation.py --mode paper_subset
+python scripts/run_cold_start.py --mode paper_subset
+
+python scripts/generate_api_usage_summary.py --mode paper_subset
+python scripts/generate_visual_reports.py --mode paper_subset
+python scripts/generate_case_studies.py --mode paper_subset --num-cases 5
+python scripts/generate_final_report.py --mode paper_subset
+
+python scripts/update_thesis_docx.py
+python scripts/polish_thesis_docx.py
+python scripts/finalize_thesis_docx.py
+python scripts/apply_initial_template.py
+
+python -m unittest discover -s tests -v
+python -m compileall src scripts tests
+</code></pre>
+<h2 id="19">19. 关键输出文件</h2>
+<p>实验结果：</p>
+<pre><code class="language-text">reports/baseline_results.csv
+reports/llm_skgrec_results.csv
+reports/ablation_results.csv
+reports/cold_start_results.csv
+reports/reranker_fusion_report.md
+reports/api_usage_summary.md
+reports/final_full_report.md
+</code></pre>
+<p>图表：</p>
+<pre><code class="language-text">reports/figures/*.png
+reports/tables/*.md
+reports/cases/*.md
+</code></pre>
+<p>模型与向量：</p>
+<pre><code class="language-text">artifacts/course_embeddings.npy
+artifacts/lightgcn_user_emb.npy
+artifacts/lightgcn_course_emb.npy
+artifacts/reranker.pt
+artifacts/run_manifest.json
+</code></pre>
+<p>论文：</p>
+<pre><code class="language-text">物联NZ212_215409_代晟言_LLM-SKGRec_终稿套版.docx
+</code></pre>
+<h2 id="20">20. 当前论文主实验指标</h2>
+<p>当前 MOOCCube-10K 主实验结论：</p>
+<pre><code class="language-text">LLM-SKGRec Recall@10 = 0.3797
+LLM-SKGRec NDCG@10 = 0.2426
+LLM-SKGRec MRR@10 = 0.2001
+</code></pre>
+<p>相对最强基线模型 <code>LightGCN + Semantic</code>：</p>
+<pre><code class="language-text">Recall@10 提升 7.11%
+NDCG@10 提升 5.86%
+MRR@10 提升 5.29%
+</code></pre>
+<p>谨慎表述：</p>
+<ul>
+<li>当前结果来自 MOOCCube-10K 分层抽样实验集，不是全量 199199 用户实验；</li>
+<li>冷启动实验不作为主要正向结论；</li>
+<li>当前最终提升主要来自 semantic_score、graph_score、prerequisite_score 的基础排序融合；</li>
+<li>LLM teacher distillation 已进入训练流程，但受 remote teacher 覆盖率限制，不应夸大为主要性能来源。</li>
+</ul>
+</body>
+</html>

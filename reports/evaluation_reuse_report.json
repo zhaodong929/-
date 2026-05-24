@@ -1,0 +1,8 @@
+{
+  "baseline_note": "baseline results reused from previous paper_subset run",
+  "method_results_note": "reranker / teacher / safe fusion results regenerated in current run",
+  "only_methods": [
+    "llm_skgrec",
+    "safe_fusion_llm_skgrec"
+  ]
+}

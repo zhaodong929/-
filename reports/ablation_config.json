@@ -1,0 +1,39 @@
+{
+  "Full LLM-SKGRec": {
+    "description": "all modules enabled"
+  },
+  "w/o LLM Profile": {
+    "without_profile": true,
+    "description": "empty profile text; history-average semantic vector is used"
+  },
+  "w/o KG": {
+    "use_kg": false,
+    "description": "KG scalar features are zeroed"
+  },
+  "w/o Contrastive": {
+    "use_contrastive": false,
+    "description": "aligned semantic history component is disabled"
+  },
+  "w/o Teacher Distillation": {
+    "no_kd": true,
+    "description": "reranker trained with kd_lambda=0"
+  },
+  "w/o Prereq / Concept Constraint": {
+    "use_prereq": false,
+    "description": "final prerequisite/concept downweighting is disabled"
+  },
+  "Semantic Only": {
+    "semantic_only": true,
+    "use_kg": false,
+    "use_prereq": false,
+    "use_graph_recall": false,
+    "description": "semantic recall and semantic score only, with popularity fill if needed"
+  },
+  "Graph Only": {
+    "graph_only": true,
+    "use_kg": false,
+    "use_prereq": false,
+    "use_semantic_recall": false,
+    "description": "LightGCN recall and graph score only, with popularity fill if needed"
+  }
+}

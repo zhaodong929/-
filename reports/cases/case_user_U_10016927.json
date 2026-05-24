@@ -1,0 +1,458 @@
+{
+  "student_id": "U_10016927",
+  "group": "observed",
+  "student_input": {
+    "student_id": "U_10016927",
+    "history_courses": [
+      "C_course-v1:NJU+2018032001X+sp"
+    ],
+    "note": "history from train.csv"
+  },
+  "structured_profile": {},
+  "profile_source": "processed_profile",
+  "profile_embedding_model": "text-embedding-v4",
+  "candidate_recall": {
+    "semantic_candidates": [
+      "C_course-v1:XAAU+20180411001+2019_T1",
+      "C_course-v1:TsinghuaX+80590952X+2019_T1",
+      "C_course-v1:TsinghuaX+THU201602+2019_T1",
+      "C_course-v1:TsinghuaX+40260173X+2019_T1",
+      "C_course-v1:xuetangX+MOOC102+2019_T1",
+      "C_course-v1:TsinghuaX+00510888X+2019_T1",
+      "C_course-v1:HEBUT+20180207002+2019_T1",
+      "C_course-v1:MITx+15_390x_1+2019_T1",
+      "C_course-v1:TsinghuaX+60610231_p1+2019_T1",
+      "C_course-v1:TsinghuaX+THU00001X+2019_T1",
+      "C_course-v1:TsinghuaX+30260032X_+2019_T1",
+      "C_course-v1:TsinghuaX+10620204X+2019_T1",
+      "C_course-v1:SCUT+SM001+2019_T1",
+      "C_course-v1:TsinghuaX+10610224X+2019_T1",
+      "C_course-v1:TsinghuaX+44100343X+2019_T1"
+    ],
+    "graph_candidates": [],
+    "popularity_candidates": [],
+    "merged_candidates": [
+      {
+        "course_id": "C_course-v1:XAAU+20180411001+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:TsinghuaX+80590952X+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:TsinghuaX+THU201602+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:TsinghuaX+40260173X+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:xuetangX+MOOC102+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:TsinghuaX+00510888X+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:HEBUT+20180207002+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:MITx+15_390x_1+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:TsinghuaX+60610231_p1+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:TsinghuaX+THU00001X+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:TsinghuaX+30260032X_+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:TsinghuaX+10620204X+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:SCUT+SM001+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:TsinghuaX+10610224X+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      },
+      {
+        "course_id": "C_course-v1:TsinghuaX+44100343X+2019_T1",
+        "sources": [
+          "semantic"
+        ]
+      }
+    ]
+  },
+  "rerank_features": [
+    {
+      "course_id": "C_course-v1:TsinghuaX+30260032X_+2019_T1",
+      "course_name": "MEMS与微系统（2019春）",
+      "semantic_score": 0.5663763366639614,
+      "graph_score": 0.49217523167710026,
+      "prereq_score": 0.0,
+      "popularity": 0.0009737098344693282,
+      "tag_overlap": 0.0,
+      "difficulty_match": 1.0,
+      "teacher_score": 0.4742031041687146,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.2545624077320099,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:MITx+15_390x_1+2019_T1",
+      "course_name": "创业101：你的客户是谁？（2019春）",
+      "semantic_score": 0.6219957202672959,
+      "graph_score": 0.5093403301637247,
+      "prereq_score": 0.0,
+      "popularity": 0.004868549172346641,
+      "tag_overlap": 0.0,
+      "difficulty_match": 1.0,
+      "teacher_score": 0.5016003871560357,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.20832455158233643,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:TsinghuaX+10620204X+2019_T1",
+      "course_name": "马克思主义基本原理（2019春）",
+      "semantic_score": 0.6199674069881439,
+      "graph_score": 0.5463797031461342,
+      "prereq_score": 0.07692307692307693,
+      "popularity": 0.012658227848101266,
+      "tag_overlap": 0.125,
+      "difficulty_match": 0.65,
+      "teacher_score": 0.49709318143140546,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.1998322755098343,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:TsinghuaX+44100343X+2019_T1",
+      "course_name": "Web前端攻城狮（2019春）",
+      "semantic_score": 0.5854669719934463,
+      "graph_score": 0.5443233163506528,
+      "prereq_score": 0.0,
+      "popularity": 0.013631937682570594,
+      "tag_overlap": 0.0,
+      "difficulty_match": 0.65,
+      "teacher_score": 0.46248378370257437,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.1925336718559265,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:TsinghuaX+10610224X+2019_T1",
+      "course_name": "毛泽东思想和中国特色社会主义理论体系概论（2019春）",
+      "semantic_score": 0.6079155832529068,
+      "graph_score": 0.5333991996081762,
+      "prereq_score": 0.0,
+      "popularity": 0.09639727361246349,
+      "tag_overlap": 0.0,
+      "difficulty_match": 0.65,
+      "teacher_score": 0.4681859931836156,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.19246366620063782,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:TsinghuaX+THU201602+2019_T1",
+      "course_name": "创新材料学（2019春）",
+      "semantic_score": 0.5855373799800873,
+      "graph_score": 0.4988136241590606,
+      "prereq_score": 0.5,
+      "popularity": 0.0019474196689386564,
+      "tag_overlap": 0.0,
+      "difficulty_match": 1.0,
+      "teacher_score": 0.5338590392397531,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.1910809725522995,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:TsinghuaX+00510888X+2019_T1",
+      "course_name": "创业启程（2019春）",
+      "semantic_score": 0.618540596961975,
+      "graph_score": 0.4909626068055372,
+      "prereq_score": 0.0,
+      "popularity": 0.019474196689386564,
+      "tag_overlap": 0.0,
+      "difficulty_match": 1.0,
+      "teacher_score": 0.4947050208264512,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.18513508141040802,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:SCUT+SM001+2019_T1",
+      "course_name": "企业战略管理（2019春）",
+      "semantic_score": 0.5994652897119521,
+      "graph_score": 0.48341505167467963,
+      "prereq_score": 0.0,
+      "popularity": 0.0029211295034079843,
+      "tag_overlap": 0.0,
+      "difficulty_match": 1.0,
+      "teacher_score": 0.4848106313871847,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.1802545189857483,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:HEBUT+20180207002+2019_T1",
+      "course_name": "水彩（2019春）",
+      "semantic_score": 0.5688052557408809,
+      "graph_score": 0.44884648104055147,
+      "prereq_score": 0.0,
+      "popularity": 0.0009737098344693282,
+      "tag_overlap": 0.0,
+      "difficulty_match": 1.0,
+      "teacher_score": 0.46217604660851785,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.16881665587425232,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:TsinghuaX+40260173X+2019_T1",
+      "course_name": "数字集成电路分析与设计（2019春）",
+      "semantic_score": 0.5348454654216767,
+      "graph_score": 0.495984548884868,
+      "prereq_score": 0.0,
+      "popularity": 0.0009737098344693282,
+      "tag_overlap": 0.0,
+      "difficulty_match": 0.65,
+      "teacher_score": 0.42773355083413106,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.1517258882522583,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:XAAU+20180411001+2019_T1",
+      "course_name": "《统万城》导读(2019春)",
+      "semantic_score": 0.6041507795453072,
+      "graph_score": 0.4818277231129991,
+      "prereq_score": 0.5,
+      "popularity": 0.0009737098344693282,
+      "tag_overlap": 0.0,
+      "difficulty_match": 1.0,
+      "teacher_score": 0.5362086287520226,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.14655297994613647,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:TsinghuaX+THU00001X+2019_T1",
+      "course_name": "决胜移动互联网：创业者的商业模式课（2019春）",
+      "semantic_score": 0.6048873931169509,
+      "graph_score": 0.5241436929819863,
+      "prereq_score": 0.0,
+      "popularity": 0.010710808179162609,
+      "tag_overlap": 0.0,
+      "difficulty_match": 0.65,
+      "teacher_score": 0.46419806514137624,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.14194191992282867,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:TsinghuaX+80590952X+2019_T1",
+      "course_name": "公共危机管理（2019春）",
+      "semantic_score": 0.6231142058968544,
+      "graph_score": 0.4491141764109454,
+      "prereq_score": 0.0,
+      "popularity": 0.004868549172346641,
+      "tag_overlap": 0.0,
+      "difficulty_match": 1.0,
+      "teacher_score": 0.48397993528202543,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.12814269959926605,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:TsinghuaX+60610231_p1+2019_T1",
+      "course_name": "工程职业伦理（2019春）",
+      "semantic_score": 0.5967704996466636,
+      "graph_score": 0.43649292533992184,
+      "prereq_score": 0.25,
+      "popularity": 0.0009737098344693282,
+      "tag_overlap": 0.125,
+      "difficulty_match": 0.65,
+      "teacher_score": 0.47215607746064203,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.07462982088327408,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:xuetangX+MOOC102+2019_T1",
+      "course_name": "e时代的教与学——慕课引发的混合式教学（2019春）",
+      "semantic_score": 0.6184031292796135,
+      "graph_score": 0.46531175238806394,
+      "prereq_score": 0.0,
+      "popularity": 0.0019474196689386564,
+      "tag_overlap": 0.0,
+      "difficulty_match": 0.65,
+      "teacher_score": 0.45195477742826456,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.06934159994125366,
+      "sources": [
+        "semantic"
+      ]
+    }
+  ],
+  "final_topk": [
+    {
+      "course_id": "C_course-v1:TsinghuaX+30260032X_+2019_T1",
+      "course_name": "MEMS与微系统（2019春）",
+      "semantic_score": 0.5663763366639614,
+      "graph_score": 0.49217523167710026,
+      "prereq_score": 0.0,
+      "popularity": 0.0009737098344693282,
+      "tag_overlap": 0.0,
+      "difficulty_match": 1.0,
+      "teacher_score": 0.4742031041687146,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.2545624077320099,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:MITx+15_390x_1+2019_T1",
+      "course_name": "创业101：你的客户是谁？（2019春）",
+      "semantic_score": 0.6219957202672959,
+      "graph_score": 0.5093403301637247,
+      "prereq_score": 0.0,
+      "popularity": 0.004868549172346641,
+      "tag_overlap": 0.0,
+      "difficulty_match": 1.0,
+      "teacher_score": 0.5016003871560357,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.20832455158233643,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:TsinghuaX+10620204X+2019_T1",
+      "course_name": "马克思主义基本原理（2019春）",
+      "semantic_score": 0.6199674069881439,
+      "graph_score": 0.5463797031461342,
+      "prereq_score": 0.07692307692307693,
+      "popularity": 0.012658227848101266,
+      "tag_overlap": 0.125,
+      "difficulty_match": 0.65,
+      "teacher_score": 0.49709318143140546,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.1998322755098343,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:TsinghuaX+44100343X+2019_T1",
+      "course_name": "Web前端攻城狮（2019春）",
+      "semantic_score": 0.5854669719934463,
+      "graph_score": 0.5443233163506528,
+      "prereq_score": 0.0,
+      "popularity": 0.013631937682570594,
+      "tag_overlap": 0.0,
+      "difficulty_match": 0.65,
+      "teacher_score": 0.46248378370257437,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.1925336718559265,
+      "sources": [
+        "semantic"
+      ]
+    },
+    {
+      "course_id": "C_course-v1:TsinghuaX+10610224X+2019_T1",
+      "course_name": "毛泽东思想和中国特色社会主义理论体系概论（2019春）",
+      "semantic_score": 0.6079155832529068,
+      "graph_score": 0.5333991996081762,
+      "prereq_score": 0.0,
+      "popularity": 0.09639727361246349,
+      "tag_overlap": 0.0,
+      "difficulty_match": 0.65,
+      "teacher_score": 0.4681859931836156,
+      "teacher_source": "heuristic_teacher",
+      "final_score": 0.19246366620063782,
+      "sources": [
+        "semantic"
+      ]
+    }
+  ],
+  "explanations": [
+    "课程 `MEMS与微系统（2019春）` 来自 semantic 召回；排序依据为 semantic_score=0.566，graph_score=0.492，prereq_score=0.000，difficulty_match=1。",
+    "课程 `创业101：你的客户是谁？（2019春）` 来自 semantic 召回；排序依据为 semantic_score=0.622，graph_score=0.509，prereq_score=0.000，difficulty_match=1。",
+    "课程 `马克思主义基本原理（2019春）` 来自 semantic 召回；排序依据为 semantic_score=0.620，graph_score=0.546，prereq_score=0.077，tag_overlap=0.125，difficulty_match=1。",
+    "课程 `Web前端攻城狮（2019春）` 来自 semantic 召回；排序依据为 semantic_score=0.585，graph_score=0.544，prereq_score=0.000，difficulty_match=1。",
+    "课程 `毛泽东思想和中国特色社会主义理论体系概论（2019春）` 来自 semantic 召回；排序依据为 semantic_score=0.608，graph_score=0.533，prereq_score=0.000，difficulty_match=1。"
+  ]
+}

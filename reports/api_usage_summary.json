@@ -1,0 +1,49 @@
+{
+  "mode": "paper_subset",
+  "scope": "global_history",
+  "cheap_model": "qwen3.6-flash",
+  "strong_model": "qwen3.6-plus-2026-04-02",
+  "embedding_model": "text-embedding-v4",
+  "remote_llm_calls": 168,
+  "llm_cache_hits": 1966,
+  "llm_cache_misses": 168,
+  "cheap_model_remote_calls": 55,
+  "strong_model_remote_calls": 113,
+  "cheap_model_cache_hits": 1966,
+  "strong_model_cache_hits": 0,
+  "embedding_remote_calls": 3814,
+  "embedding_cache_hits": 0,
+  "teacher_scoring_remote_records": 906,
+  "teacher_scoring_heuristic_records": 0,
+  "teacher_scoring_score_rows": 5890,
+  "course_tagger_remote_calls": 0,
+  "student_profile_remote_calls": 55,
+  "teacher_scorer_remote_calls": 74,
+  "explanation_remote_calls": 0,
+  "course_tagger_cache_hits": 0,
+  "student_profile_cache_hits": 1966,
+  "teacher_scorer_cache_hits": 0,
+  "explanation_cache_hits": 0,
+  "fallback_count": 2,
+  "remote_by_model": {
+    "qwen3.6-plus": 87,
+    "qwen3.6-flash": 55,
+    "qwen3.6-plus-2026-04-02": 26
+  },
+  "cache_hit_by_model": {
+    "qwen3.6-flash": 1966
+  },
+  "teacher_backend": {
+    "remote_llm_teacher": 906
+  },
+  "teacher_models": {
+    "unknown": 1,
+    "qwen3.6-plus": 305,
+    "qwen3.6-plus-2026-04-02": 600
+  },
+  "manifest_mode": "paper_subset",
+  "sample_max_users": 10000,
+  "data_hash": "00ee48c5cbae1919d555f95847791944eac3a84859dd430b112f1a7944b2ce77",
+  "flash_remote_seen": true,
+  "flash_cache_hit_seen": true
+}

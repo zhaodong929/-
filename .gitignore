@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local environments and secrets
+.env
+.venv/
+venv/
+env/
+
+# Raw datasets are too large for a normal GitHub repository.
+data/MOOCCube/
+data/raw/
+datasets/
+MOOCCube/
+mooccube/
+
+# Large/generated runtime caches.
+data/interim/*.jsonl
+data/interim/*cache*
+data/interim/recall_trace*
+
+# Browser/document build scratch directories.
+reports/pdf_build/
+reports/word_build/
+
+# LaTeX scratch output.
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Local database journals.
+*.db-journal
+*.db-wal
+*.db-shm

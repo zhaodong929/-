@@ -1,0 +1,80 @@
+{
+  "target": {
+    "mode": "paper_subset",
+    "sample_max_users": 10000,
+    "sample_strategy": "stratified_user",
+    "sample_seed": 2026,
+    "sampled_users": 10000,
+    "train_interactions": 19622,
+    "valid_interactions": 4790,
+    "test_interactions": 10000,
+    "retained_courses": 706
+  },
+  "candidates": [
+    {
+      "baseline_path": "D:\\帝国理工\\毕设\\LLM算法推荐项目\\reports\\baseline_results.csv",
+      "models": [
+        "BPR-MF",
+        "ItemCF",
+        "LLM + Embedding",
+        "LLM-SKGRec",
+        "LightGCN",
+        "LightGCN + Semantic",
+        "Popularity",
+        "Safe-Fusion LLM-SKGRec",
+        "Semantic Embedding"
+      ],
+      "sample_strategy": "stratified_user",
+      "sample_frac": 0.33,
+      "sample_max_users": 10000,
+      "sample_seed": 2026,
+      "raw_users": 199199,
+      "selected_users_before_filter": 10000,
+      "sampled_users": 10000,
+      "raw_interactions": 682753,
+      "sampled_interactions": 34412,
+      "strata_raw": {
+        "cold": 103776,
+        "few": 72056,
+        "medium": 18320,
+        "warm": 5047
+      },
+      "strata_sampled": {
+        "cold": 5210,
+        "few": 3617,
+        "medium": 920,
+        "warm": 253
+      },
+      "balanced_target_distribution": {},
+      "mode": "paper_subset",
+      "raw_courses": 706,
+      "retained_courses": 706,
+      "raw_kg_edges": 696062,
+      "retained_kg_edges": 32931,
+      "keep_all_courses": true,
+      "keep_all_course_kg": true,
+      "train_interactions": 19622,
+      "valid_interactions": 4790,
+      "test_interactions": 10000,
+      "course_coverage": 0.9135977337110481,
+      "interaction_retention_ratio": 0.05040182906556251,
+      "filtered_out_users": 0,
+      "filtered_out_interactions": 0,
+      "filter_rules": "drop duplicate student-course pairs; keep users with at least 2 interactions for leave-one-out split",
+      "data_hash": "",
+      "train_users": 10000,
+      "test_users": 10000,
+      "split_signature": "442ff206561dc8159a0ffe41960623e660cd7b40aa56634c713e174242d94dd2",
+      "reused": false,
+      "note": "baseline results regenerated in current run",
+      "evidence_files": [
+        "D:\\帝国理工\\毕设\\LLM算法推荐项目\\reports\\sampling_report.json",
+        "D:\\帝国理工\\毕设\\LLM算法推荐项目\\reports\\sampling_report.md"
+      ],
+      "llm_results_path": "D:\\帝国理工\\毕设\\LLM算法推荐项目\\reports\\llm_skgrec_results.csv",
+      "reuse_risk": "safe",
+      "can_reuse": true,
+      "reasons": []
+    }
+  ]
+}

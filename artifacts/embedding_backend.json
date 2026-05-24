@@ -1,0 +1,10 @@
+{
+  "backend": "aliyun_dashscope:text-embedding-v4",
+  "features": 1024,
+  "model_name": "BAAI/bge-small-zh-v1.5",
+  "embedding_provider": "aliyun_dashscope",
+  "embedding_model": "text-embedding-v4",
+  "embedding_cache_path": "D:\\帝国理工\\毕设\\LLM算法推荐项目\\data\\interim\\embedding_cache.jsonl",
+  "embedding_batch_size": 1,
+  "allow_fallback": true
+}

@@ -1,0 +1,146 @@
+project:
+  name: LLM-SKGRec
+  seed: 2026
+paths:
+  raw_search_roots:
+    - data/raw/MOOCCube
+    - data/MOOCCube
+    - datasets/MOOCCube
+    - MOOCCube
+    - mooccube
+    - .
+  interim_dir: data/interim
+  processed_dir: data/processed
+  reports_dir: reports
+  artifacts_dir: artifacts
+  llm_cache: data/interim/llm_cache.jsonl
+  embedding_cache: data/interim/embedding_cache.jsonl
+  database: artifacts/llm_skgrec.db
+quick:
+  max_courses: 20
+  max_users: 20
+  max_interactions: 18000
+  max_concepts_per_course: 20
+  min_user_interactions: 2
+  epochs: 2
+  embedding_features: 384
+  teacher_score_users: 5
+  teacher_score_top_n: 3
+full:
+  max_courses: 0
+  max_users: 0
+  max_interactions: 0
+  max_concepts_per_course: 40
+  min_user_interactions: 3
+  epochs: 8
+  embedding_features: 768
+api_quick:
+  max_courses: 20
+  max_users: 20
+  max_interactions: 18000
+  max_concepts_per_course: 20
+  min_user_interactions: 2
+  epochs: 2
+  embedding_features: 384
+  teacher_score_users: 5
+  teacher_score_top_n: 3
+algorithm_full:
+  max_courses: 0
+  max_users: 0
+  max_interactions: 0
+  max_concepts_per_course: 40
+  min_user_interactions: 3
+  epochs: 8
+  embedding_features: 768
+llm_teacher_subset:
+  max_courses: 0
+  max_users: 0
+  max_interactions: 0
+  max_concepts_per_course: 40
+  min_user_interactions: 3
+  epochs: 8
+  embedding_features: 768
+  teacher_score_users: 300
+  teacher_score_top_n: 10
+paper_subset:
+  max_courses: 0
+  max_users: 0
+  max_interactions: 0
+  max_concepts_per_course: 40
+  min_user_interactions: 2
+  epochs: 6
+  embedding_features: 768
+  sample_frac: 0.33
+  sample_max_users: 10000
+  sample_seed: 2026
+  sample_strategy: stratified_user
+  keep_all_courses: true
+  keep_all_course_kg: true
+sampled_full:
+  max_courses: 0
+  max_users: 0
+  max_interactions: 0
+  max_concepts_per_course: 40
+  min_user_interactions: 2
+  epochs: 6
+  embedding_features: 768
+  sample_frac: 0.33
+  sample_max_users: 10000
+  sample_seed: 2026
+  sample_strategy: stratified_user
+  keep_all_courses: true
+  keep_all_course_kg: true
+split:
+  valid_per_user: 1
+  test_per_user: 1
+models:
+  embedding_dim: 48
+  lightgcn_layers: 2
+  batch_size: 512
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  negative_per_positive: 1
+  contrastive_tau: 0.2
+  kd_lambda: 0.25
+recall:
+  candidate_top_n: 30
+evaluation:
+  ks: [5, 10, 20]
+llm:
+  provider: aliyun_dashscope
+  model: qwen3.6-plus-2026-04-02
+  strong_model: qwen3.6-plus-2026-04-02
+  cheap_model: qwen3.6-flash
+  strong_model_env: DASHSCOPE_STRONG_MODEL
+  cheap_model_env: DASHSCOPE_CHEAP_MODEL
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  enable_thinking: true
+  routing:
+    course_tagger:
+      role: cheap
+      default_model: qwen3.6-flash
+    student_profile:
+      role: cheap
+      default_model: qwen3.6-flash
+    cold_start_profile:
+      role: strong
+      default_model: qwen3.6-plus-2026-04-02
+    teacher_scorer:
+      role: strong
+      default_model: qwen3.6-plus-2026-04-02
+    explanation:
+      role: cheap
+      default_model: qwen3.6-flash
+    high_quality_explanation:
+      role: strong
+      default_model: qwen3.6-plus-2026-04-02
+embedding:
+  provider: aliyun_dashscope
+  model: text-embedding-v4
+  batch_size: 1
+api_budget:
+  default_max_llm_calls: 100
+  default_max_embedding_calls: 1000
+  default_max_teacher_calls: 100
+  default_max_runtime_minutes: 60
+  preserve_cache_by_default: true
